@@ -6,5 +6,14 @@ resource "azurerm_automation_hybrid_runbook_worker" "automation_hybrid_runbook_w
   vm_resource_id          = each.value.vm_resource_id
   worker_group_name       = each.value.worker_group_name
   worker_id               = each.value.worker_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
